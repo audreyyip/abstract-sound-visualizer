@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slime mold, listening</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+  <main>
+    <div id="stage" aria-label="Slime mold simulation"></div>
+
+    <aside id="panel">
+      <h1>Slime mold, listening</h1>
+
+      <div class="seg" role="group" aria-label="Audio source">
+        <button id="btnFile" class="on" type="button">Audio file</button>
+        <button id="btnMic" type="button">Microphone</button>
+      </div>
+
+      <div id="fileBox">
+        <input type="file" id="file" accept="audio/*">
+        <audio id="player" controls loop></audio>
+      </div>
+      <p id="micNote" hidden>Listening to your microphone. Play music near it. Use headphones for file playback to avoid feedback.</p>
+      <p id="status" role="status"></p>
+
+      <label class="slider">
+        <span>Sensitivity</span>
+        <input type="range" id="sens" min="0.5" max="2" step="0.05" value="1">
+      </label>
+
+      <dl id="readout">
+        <div><dt>Sensor angle</dt><dd data-k="angle">20°</dd></div>
+        <div><dt>Sensor distance</dt><dd data-k="dist">50 px</dd></div>
+        <div><dt>Radius</dt><dd data-k="r">2.0 px</dd></div>
+        <div><dt>Speed</dt><dd data-k="speed">1.0×</dd></div>
+        <div><dt>Intensity</dt><dd data-k="intensity">0%</dd></div>
+      </dl>
+
+      <p class="hint">Press <kbd>S</kbd> to freeze or resume the molds.</p>
+    </aside>
+  </main>
+
+  <script src="audio.js"></script>
+  <script src="mold.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>

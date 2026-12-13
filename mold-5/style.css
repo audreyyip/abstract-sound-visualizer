@@ -1,0 +1,18 @@
+:root{--ink:#14122b;--paper:#f6efe3;--blue:#1A3E91;--teal:#37B7C3;--pink:#FF6BBD;--amber:#FFAB5B}
+html,body{margin:0;height:100%;overflow:hidden;background:#07060C}
+canvas{display:block}
+#panel{position:fixed;top:12px;left:12px;width:250px;max-width:calc(100vw - 24px);padding:10px 14px 12px;
+  background:rgba(20,18,43,.82);color:var(--paper);border:2px solid var(--teal);border-radius:18px 4px 18px 4px;
+  font:14px/1.4 "Avenir Next","Trebuchet MS",sans-serif;backdrop-filter:blur(6px);z-index:5}
+#panel summary{cursor:pointer;font-weight:700;color:var(--amber);padding:2px 0}
+#panel label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin:10px 0 0}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.btn{background:var(--pink);color:var(--ink);border:0;border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:hover:not(:disabled){background:var(--amber)}
+#panel :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+select,input[type=color]{font:inherit;background:var(--paper);color:var(--ink);border:0;border-radius:6px}
+input[type=range]{width:100%;accent-color:var(--teal)}
+#bgc{display:none;width:34px;height:26px;padding:0}
+#status,#hud{margin:8px 0 0;font-size:12px;opacity:.85}
+#hud{font-variant-numeric:tabular-nums}

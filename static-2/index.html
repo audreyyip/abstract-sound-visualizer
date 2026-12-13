@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound → Composition · Kandinsky illustration tool</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.11.1/lib/p5.min.js"></script>
+</head>
+<body>
+  <aside class="panel">
+    <header class="brand">
+      <h1>Sound <span class="arrow">→</span> Composition</h1>
+      <p>Static illustrations from music, after Kandinsky.</p>
+    </header>
+
+    <section>
+      <h2><b>1</b> Audio</h2>
+      <label class="file">Upload audio file<input type="file" id="file" accept="audio/*"></label>
+      <div class="row">
+        <button id="rec" type="button">● Record</button>
+        <button id="stop" type="button" disabled>■ Stop</button>
+        <meter id="meter" min="0" max="1" value="0"></meter>
+      </div>
+      <p class="src" id="srcName">No audio loaded</p>
+      <p id="status" class="status">Load an audio file or record from the microphone.</p>
+    </section>
+
+    <section>
+      <h2><b>2</b> What the music measured</h2>
+      <div class="metrics">
+        <div class="metric"><span class="k">Duration</span><span class="v" id="rDur">–</span><span class="bar"><i id="bDur"></i></span></div>
+        <div class="metric"><span class="k">Loudness</span><span class="v" id="rLoud">–</span><span class="bar"><i id="bLoud"></i></span></div>
+        <div class="metric"><span class="k">Tempo</span><span class="v" id="rBpm">–</span><span class="bar"><i id="bBpm"></i></span></div>
+        <div class="metric"><span class="k">Danceability</span><span class="v" id="rDance">–</span><span class="bar"><i id="bDance"></i></span></div>
+        <div class="metric"><span class="k">Valence</span><span class="v" id="rVal">–</span><span class="bar"><i id="bVal"></i></span></div>
+        <div class="metric"><span class="k">Changes</span><span class="v" id="rChg">–</span><span class="bar"><i id="bChg"></i></span></div>
+        <div class="metric"><span class="k">Climax</span><span class="v" id="rClx">–</span><span class="bar"><i id="bClx"></i></span></div>
+        <div class="metric"><span class="k">Key</span><span class="v" id="rKey">–</span><span class="bar"><i id="bKey"></i></span></div>
+        <div class="metric"><span class="k">Dominant</span><span class="v" id="rDom">–</span>
+          <span class="shares"><i id="slow" class="low"></i><i id="smid" class="mid"></i><i id="shigh" class="high"></i></span></div>
+      </div>
+      <details class="overrides">
+        <summary>Adjust measured values</summary>
+        <div class="ov"><label><input type="checkbox" id="danOv"> Set danceability</label><input type="range" id="danS" min="0" max="100" value="50" disabled></div>
+        <div class="ov"><label><input type="checkbox" id="valOv"> Set valence</label><input type="range" id="valS" min="0" max="100" value="50" disabled></div>
+        <div class="ov"><label><input type="checkbox" id="bpmOv"> Set tempo</label><input type="range" id="bpmS" min="50" max="200" value="120" disabled></div>
+        <div class="ov"><label for="domSel">Dominant band</label>
+          <select id="domSel"><option value="auto">Auto</option><option value="low">Low</option><option value="mid">Mid</option><option value="high">High</option></select></div>
+        <p class="hint">Valence and danceability are estimates from the audio alone (key/mode, brightness, tempo, beat regularity). Override them if they feel wrong.</p>
+      </details>
+    </section>
+
+    <section>
+      <h2><b>3</b> Frequency bands</h2>
+      <label class="slider">Low / mid crossover <output id="o1"></output><input type="range" id="c1" min="0" max="1000" value="366"></label>
+      <label class="slider">Mid / high crossover <output id="o2"></output><input type="range" id="c2" min="0" max="1000" value="767"></label>
+      <label class="slider">Sensitivity <output id="osens"></output><input type="range" id="sens" min="0.5" max="3" step="0.1" value="1"></label>
+      <p id="bandinfo" class="hint"></p>
+    </section>
+
+    <section>
+      <h2><b>4</b> View</h2>
+      <div class="seg" role="radiogroup" aria-label="View mode">
+        <label><input type="radio" name="mode" value="amalgam" checked><span>Amalgamated</span></label>
+        <label><input type="radio" name="mode" value="timeline"><span>Timeline</span></label>
+      </div>
+      <div id="tlOpts" class="sub" hidden>
+        <label class="slider">Seconds per row <output id="ospr">20 s</output><input type="range" id="spr" min="5" max="60" value="20"></label>
+        <label class="check"><input type="checkbox" id="autoH" checked> Extend canvas height to fit the track</label>
+      </div>
+    </section>
+
+    <section>
+      <h2><b>5</b> Canvas</h2>
+      <div class="row size">
+        <label>W <input type="number" id="w" value="1600" min="100" step="10"></label>
+        <label>H <input type="number" id="h" value="1600" min="100" step="10"></label>
+      </div>
+      <div class="row chips">
+        <button type="button" data-size="1600x1600">Square</button>
+        <button type="button" data-size="1400x1980">Portrait</button>
+        <button type="button" data-size="2100x1400">Landscape</button>
+      </div>
+      <label class="slider">Density <output id="odens">1.00×</output><input type="range" id="dens" min="0.3" max="2" step="0.05" value="1"></label>
+      <label class="slider">Wrapping <output id="owrap">35%</output><input type="range" id="wrap" min="0" max="100" value="35"></label>
+      <label class="check"><input type="checkbox" id="moldOn" checked> Tempo mold (cell size = BPM, branching = changes)</label>
+    </section>
+
+    <section>
+      <h2><b>6</b> Colours</h2>
+      <select id="preset"><option>Kandinsky</option><option>My palette</option><option>Custom</option></select>
+      <div class="swatches">
+        <span>Low</span><input type="color" id="p0"><input type="color" id="p1">
+        <span>Mid</span><input type="color" id="p2"><input type="color" id="p3">
+        <span>High</span><input type="color" id="p4"><input type="color" id="p5">
+        <span>Mold</span><input type="color" id="p6">
+        <span>Paper</span><input type="color" id="bg">
+      </div>
+      <label class="check"><input type="checkbox" id="musicCol" checked> Let valence &amp; danceability shape the palette</label>
+    </section>
+
+    <section class="go">
+      <div class="row seedrow">
+        <label>Seed <input type="text" id="seed" inputmode="numeric" placeholder="random"></label>
+        <label class="check"><input type="checkbox" id="lock"> Reuse seed</label>
+      </div>
+      <button id="gen" class="primary" type="button" disabled>Generate illustration</button>
+      <button id="dl" type="button" disabled>Download PNG</button>
+    </section>
+  </aside>
+
+  <main class="stage-wrap">
+    <div id="stage"></div>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>

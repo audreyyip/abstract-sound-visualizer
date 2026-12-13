@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sound key visualizer</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/addons/p5.sound.min.js"></script>
+</head>
+<body>
+  <header class="controls">
+    <label class="btn">
+      Choose audio file
+      <input type="file" id="fileInput" accept="audio/*" hidden>
+    </label>
+    <button id="micBtn" class="btn">Use microphone</button>
+    <button id="playBtn" class="btn" disabled>Play</button>
+
+    <label class="slider">Sensitivity
+      <input type="range" id="sensitivity" min="0.5" max="2" step="0.05" value="1">
+    </label>
+    <label class="slider">Fade time
+      <input type="range" id="fade" min="1" max="10" step="0.5" value="4">
+    </label>
+
+    <span id="status">Choose a file or turn on the mic to start.</span>
+  </header>
+
+  <main id="stage"></main>
+
+  <footer class="legend" aria-label="Colour represents pitch">
+    <span>low</span>
+    <i style="background:#1c3f94"></i>
+    <i style="background:#8a52b5"></i>
+    <i style="background:#38b6c5"></i>
+    <i style="background:#f493c9"></i>
+    <i style="background:#f5c89d"></i>
+    <span>high</span>
+  </footer>
+
+  <script src="sketch.js"></script>
+</body>
+</html>

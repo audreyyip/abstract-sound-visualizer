@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio circles</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+</head>
+<body data-mode="none">
+
+  <!-- Side drawer. Open by default; « collapses it, » or H brings it back. -->
+  <aside id="panel" class="panel" aria-label="Controls">
+    <div class="panel-scroll">
+
+      <!-- Audio source + player -->
+      <section class="source">
+        <div class="source-row">
+          <label class="pill" id="uploadBtn" tabindex="0">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10.5V2M4.8 5.2 8 2l3.2 3.2M2 10v3.2c0 .4.4.8.8.8h10.4c.4 0 .8-.4.8-.8V10"/></svg>
+            Upload
+            <input type="file" id="file" accept="audio/*" hidden>
+          </label>
+          <button class="pill" id="micBtn" type="button" aria-pressed="false">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><rect x="5.5" y="1.5" width="5" height="8.5" rx="2.5"/><path d="M3 7.5a5 5 0 0 0 10 0M8 12.5V15"/></svg>
+            <span id="micLabel">Use microphone</span>
+          </button>
+        </div>
+
+        <div class="player">
+          <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Playback position" aria-valuemin="0">
+            <div class="scrub-fill"></div><div class="scrub-knob"></div>
+          </div>
+          <div class="times">
+            <span id="tNow">00:00</span>
+            <span id="trackName" class="track-name"></span>
+            <span id="tDur">00:00</span>
+          </div>
+          <div class="transport">
+            <button class="icon-btn" id="back" type="button" aria-label="Back 10 seconds" title="Back 10 s" disabled>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 4 3 8l5 4V4ZM14 4 9 8l5 4V4Z"/></svg>
+            </button>
+            <button class="icon-btn solid" id="play" type="button" aria-label="Play" title="Play / pause (Space)" disabled>
+              <svg class="i-play" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.2v9.6c0 .4.4.6.7.4l7.4-4.8a.5.5 0 0 0 0-.8L5.7 2.8c-.3-.2-.7 0-.7.4Z"/></svg>
+              <svg class="i-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3" width="2.6" height="10" rx=".8"/><rect x="9.4" y="3" width="2.6" height="10" rx=".8"/></svg>
+            </button>
+            <button class="icon-btn" id="fwd" type="button" aria-label="Forward 10 seconds" title="Forward 10 s" disabled>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M8 4l5 4-5 4V4ZM2 4l5 4-5 4V4Z"/></svg>
+            </button>
+          </div>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </section>
+
+      <!-- Low -->
+      <details class="card" data-zone="low" open>
+        <summary>
+          <span class="chip"></span><span class="card-title">Low · Bass circles</span>
+          <span class="meter"><i></i></span>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 6 4 4 4-4"/></svg>
+        </summary>
+        <div class="card-body">
+          <div class="slider" data-key="lowChance" data-label="Chance of appearing" data-min="0" data-max="1" data-step="0.01" data-value="0.5"></div>
+          <div class="slider" data-key="lowLife" data-label="Lifespan" data-min="0.2" data-max="6" data-step="0.1" data-value="2" data-unit=" s"></div>
+          <div class="slider" data-key="lowBounce" data-label="Bounce" data-min="0" data-max="1.5" data-step="0.05" data-value="0.4"></div>
+          <div class="slider" data-key="lowSize" data-label="Size" data-min="0.2" data-max="3" data-step="0.05" data-value="1" data-unit="×"></div>
+          <div class="slider" data-key="lowGain" data-label="Gain" data-min="0" data-max="4" data-step="0.05" data-value="1" data-unit="×"></div>
+        </div>
+      </details>
+
+      <!-- Mid -->
+      <details class="card" data-zone="mid">
+        <summary>
+          <span class="chip"></span><span class="card-title">Mid · Mold</span>
+          <span class="meter"><i></i></span>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 6 4 4 4-4"/></svg>
+        </summary>
+        <div class="card-body">
+          <div class="slider" data-key="midGain" data-label="Gain" data-min="0" data-max="4" data-step="0.05" data-value="1" data-unit="×"></div>
+          <p class="readout" id="hud" aria-live="off"></p>
+        </div>
+      </details>
+
+      <!-- High -->
+      <details class="card" data-zone="high">
+        <summary>
+          <span class="chip"></span><span class="card-title">High · Dots &amp; lines</span>
+          <span class="meter"><i></i></span>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 6 4 4 4-4"/></svg>
+        </summary>
+        <div class="card-body">
+          <div class="field">
+            <span class="field-label">Placement</span>
+            <div class="seg" data-key="position" data-value="wander">
+              <button type="button" data-v="spread">Spread evenly</button>
+              <button type="button" data-v="wander">Wander</button>
+            </div>
+          </div>
+          <div class="slider" data-key="highPull" data-label="Pull into groups" data-min="0" data-max="3" data-step="0.05" data-value="1"></div>
+          <div class="slider" data-key="highSpread" data-label="Spread" data-min="0" data-max="1" data-step="0.01" data-value="0.5"></div>
+          <div class="slider" data-key="highDrift" data-label="Drift speed" data-min="0.1" data-max="3" data-step="0.05" data-value="1" data-unit="×"></div>
+          <div class="slider" data-key="highLife" data-label="Lifespan" data-min="0.5" data-max="10" data-step="0.1" data-value="3" data-unit=" s"></div>
+          <div class="slider" data-key="highSize" data-label="Size" data-min="0.2" data-max="3" data-step="0.05" data-value="1" data-unit="×"></div>
+          <div class="slider" data-key="highGain" data-label="Gain" data-min="0" data-max="4" data-step="0.05" data-value="1" data-unit="×"></div>
+        </div>
+      </details>
+
+      <!-- Look -->
+      <details class="card" data-zone="none">
+        <summary>
+          <span class="chip"></span><span class="card-title">Look</span>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 6 4 4 4-4"/></svg>
+        </summary>
+        <div class="card-body">
+          <div class="field">
+            <span class="field-label">Circle style</span>
+            <div class="seg" data-key="style" data-value="solid">
+              <button type="button" data-v="solid">Solid</button>
+              <button type="button" data-v="glow">Glow</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field-label">Background</span>
+            <div class="color-field" data-key="bg" data-value="#FFFFFF">
+              <div class="swatches">
+                <button type="button" class="swatch" data-color="#FFFFFF" aria-label="White"></button>
+                <button type="button" class="swatch" data-color="#F6EFE3" aria-label="Paper"></button>
+                <button type="button" class="swatch" data-color="#E9E4F0" aria-label="Lilac grey"></button>
+                <button type="button" class="swatch" data-color="#14122B" aria-label="Ink"></button>
+                <button type="button" class="swatch" data-color="#07060C" aria-label="Black"></button>
+              </div>
+              <label class="hex-field">
+                <input type="color" aria-label="Pick a background colour">
+                <span class="hash">#</span>
+                <input type="text" class="hex" maxlength="7" spellcheck="false" aria-label="Background hex code">
+              </label>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- Analysis -->
+      <details class="card" data-zone="none">
+        <summary>
+          <span class="chip"></span><span class="card-title">Analysis</span>
+          <svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m4 6 4 4 4-4"/></svg>
+        </summary>
+        <div class="card-body">
+          <div class="slider" data-key="sensitivity" data-label="Sensitivity" data-min="0" data-max="3" data-step="0.05" data-value="1" data-unit="×"></div>
+          <div class="slider" data-key="smoothing" data-label="Smoothing" data-min="0" data-max="0.95" data-step="0.01" data-value="0.8"></div>
+          <div class="slider" data-key="zoneLow" data-label="Low zone share" data-min="0.05" data-max="0.6" data-step="0.01" data-value="0.25" data-format="percent"></div>
+          <div class="slider" data-key="zoneMid" data-label="Mid zone share" data-min="0.1" data-max="0.8" data-step="0.01" data-value="0.4" data-format="percent"></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="panel-foot">
+      <button class="icon-btn solid" id="infoBtn" type="button" aria-label="Tips and shortcuts" aria-expanded="false" aria-controls="tips">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="6.3"/><path d="M8 7.3v3.6M8 5.1v.1"/></svg>
+      </button>
+      <button class="text-btn" id="resetAll" type="button">Reset all</button>
+      <button class="icon-btn solid" id="closePanel" type="button" aria-label="Hide controls" title="Hide controls (H)">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 4 4.5 8l4 4M12.5 4l-4 4 4 4"/></svg>
+      </button>
+    </div>
+
+    <div id="tips" class="tips" hidden>
+      <strong>Sliders</strong>
+      <ul>
+        <li>Drag the value pill. Hold <kbd>Shift</kbd> for fine control.</li>
+        <li>Click the pill to type a value. Maths works: <code>0.5*2</code>, <code>+0.1</code>, <code>/2</code>.</li>
+        <li>Drag a slider's name left or right to scrub it.</li>
+        <li>Arrow keys nudge. <kbd>Shift</kbd> = ×10, <kbd>Alt</kbd> = ÷10.</li>
+        <li>Double-click a track, or press ↺, to reset.</li>
+      </ul>
+      <strong>Shortcuts</strong>
+      <ul>
+        <li><kbd>H</kbd> show or hide this panel</li>
+        <li><kbd>Space</kbd> play or pause</li>
+        <li><kbd>←</kbd> <kbd>→</kbd> on the timeline skip 5 s</li>
+      </ul>
+    </div>
+  </aside>
+
+  <button class="icon-btn solid reopen" id="openPanel" type="button" aria-label="Show controls" title="Show controls (H)" hidden>
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 4 4-4 4M3.5 4l4 4-4 4"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

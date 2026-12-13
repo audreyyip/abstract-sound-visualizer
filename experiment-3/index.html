@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audio circles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+  <p id="hint">Upload an audio file or start the microphone to begin.</p>
+
+  <button id="panelToggle" aria-expanded="true" aria-controls="panel">Controls</button>
+
+  <aside id="panel">
+    <section>
+      <h2>Source</h2>
+      <div class="row">
+        <label class="btn" for="file">Upload audio</label>
+        <input id="file" type="file" accept="audio/*" hidden>
+        <button id="mic" aria-pressed="false">Use microphone</button>
+      </div>
+      <audio id="player" controls></audio>
+    </section>
+
+    <section>
+      <h2>Movement</h2>
+      <div class="seg" data-setting="movement">
+        <button data-value="rise" aria-pressed="true">Rise and fall</button>
+        <button data-value="float" aria-pressed="false">Float</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Horizontal position</h2>
+      <div class="seg" data-setting="xMode">
+        <button data-value="even" aria-pressed="true">Spread evenly</button>
+        <button data-value="random" aria-pressed="false">Wander</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Circle style</h2>
+      <div class="seg" data-setting="style">
+        <button data-value="solid" aria-pressed="true">Solid</button>
+        <button data-value="translucent" aria-pressed="false">Translucent</button>
+        <button data-value="glow" aria-pressed="false">Glow</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Trails</h2>
+      <div class="seg" data-setting="trails">
+        <button data-value="off" aria-pressed="true">Off</button>
+        <button data-value="on" aria-pressed="false">On</button>
+      </div>
+    </section>
+
+    <section>
+      <h2>Background</h2>
+      <div class="row">
+        <button class="swatch" data-bg="#ffffff" style="background:#ffffff" aria-label="White"></button>
+        <button class="swatch" data-bg="#f3efe6" style="background:#f3efe6" aria-label="Paper"></button>
+        <button class="swatch" data-bg="#14161f" style="background:#14161f" aria-label="Midnight"></button>
+        <button class="swatch" data-bg="#000000" style="background:#000000" aria-label="Black"></button>
+        <input id="bgPicker" type="color" value="#ffffff" aria-label="Custom background colour">
+      </div>
+    </section>
+
+    <section>
+      <h2>Sensitivity</h2>
+      <input id="sens" type="range" min="0.4" max="2.5" step="0.05" value="1">
+    </section>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

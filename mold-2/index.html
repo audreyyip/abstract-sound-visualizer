@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mold visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="panel">
+    <label class="btn">Upload a track<input id="file" type="file" accept="audio/*" hidden></label>
+    <button id="mic" class="btn">Use microphone</button>
+    <label>Background <input id="bg" type="color" value="#d9cfae"></label>
+    <label>Sensitivity <input id="sens" type="range" min="0.6" max="1.6" step="0.05" value="1"></label>
+    <p id="hint">Press H to hide this panel</p>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+  <script src="audio.js"></script>
+  <script src="mold.js"></script>
+  <script src="sketch.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capricious Forms: audio circles</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+<details id="panel" open>
+  <summary>Controls</summary>
+  <div class="row">
+    <label class="btn">Upload audio<input type="file" id="file" accept="audio/*" hidden></label>
+    <button id="mic" class="btn" type="button">Use microphone</button>
+    <button id="play" class="btn" type="button" disabled>Pause</button>
+  </div>
+  <p id="status">Choose a file or start the microphone.</p>
+  <label>Sensitivity <input type="range" id="sens" min="0.4" max="2.5" step="0.05" value="1.2"></label>
+  <label>Background
+    <select id="bg">
+      <option value="#07060C">Night</option>
+      <option value="#FFFFFF">White</option>
+      <option value="#EFE6D4">Parchment</option>
+      <option value="custom">Custom</option>
+    </select>
+    <input type="color" id="bgc" value="#1A3E91">
+  </label>
+  <label>Circle style
+    <select id="cstyle"><option value="glow">Glow</option><option value="solid">Solid</option></select>
+  </label>
+  <label>Dots and lines
+    <select id="hpos"><option value="wander">Wander</option><option value="spread">Spread evenly</option></select>
+  </label>
+  <p id="hud"></p>
+</details>
+<script src="script.js"></script>
+</body>
+</html>

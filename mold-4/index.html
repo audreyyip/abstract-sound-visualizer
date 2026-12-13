@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capricious Forms: audio mold</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
+</head>
+<body>
+  <main id="stage"></main>
+
+  <aside id="panel">
+    <h1>Audio mold</h1>
+
+    <section>
+      <label class="btn" for="file">Upload audio</label>
+      <input id="file" type="file" accept="audio/*" hidden>
+      <button id="mic" class="btn">Use microphone</button>
+      <p id="status">Pick a file or turn on the mic.</p>
+    </section>
+
+    <fieldset>
+      <legend>Bass circles</legend>
+      <label><input type="checkbox" id="pop" checked> Pop and expand</label>
+      <label><input type="checkbox" id="float" checked> Float</label>
+      <label><input type="checkbox" id="bloom" checked> Bloom and linger</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>High marks</legend>
+      <label><input type="checkbox" id="dots" checked> Dots</label>
+      <label><input type="checkbox" id="lines" checked> Lines</label>
+      <label><input type="checkbox" id="dashes" checked> Dashes</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Look</legend>
+      <label><input type="checkbox" id="trails" checked> Trails</label>
+      <label class="row">Background <input type="color" id="bg" value="#ffffff"></label>
+      <label class="row">Sensitivity <input type="range" id="sens" min="0.5" max="3" step="0.1" value="1.4"></label>
+    </fieldset>
+
+    <p class="hint">Press H to hide this panel. The microphone may need localhost or https.</p>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

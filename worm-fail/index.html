@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Worm beats</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="stage"></canvas>
+
+  <p id="hint">Upload a track or turn on the microphone.<br>Click anywhere to fake a bass drop.</p>
+
+  <button id="panelToggle" type="button" aria-expanded="true" aria-controls="panel">Controls</button>
+
+  <aside id="panel" aria-label="Controls">
+    <h1>Worm beats</h1>
+
+    <section>
+      <h2>Sound</h2>
+      <div class="row">
+        <label class="btn" id="fileBtn">
+          <input type="file" id="file" accept="audio/*" class="sr">
+          Upload audio
+        </label>
+        <button type="button" id="micBtn" class="btn">Use microphone</button>
+        <button type="button" id="stopBtn" class="btn quiet">Stop</button>
+      </div>
+      <audio id="player" controls hidden></audio>
+      <p id="status" role="status">Nothing playing yet.</p>
+    </section>
+
+    <section>
+      <h2>What the worms hear</h2>
+      <div class="meter"><span>Bass</span><div class="bar"><i id="mBass"></i></div></div>
+      <div class="meter"><span>Change</span><div class="bar"><i id="mChange"></i></div></div>
+      <div class="meter"><span>Excitement</span><div class="bar"><i id="mExcite"></i></div></div>
+    </section>
+
+    <section>
+      <h2>Worms</h2>
+      <label class="slider">Sensitivity <output id="oSens">1.0</output>
+        <input type="range" id="sens" min="0.3" max="3" step="0.05" value="1"></label>
+      <label class="slider">How many <output id="oCount">5</output>
+        <input type="range" id="count" min="1" max="12" step="1" value="5"></label>
+      <label class="slider">Biggest size on a drop <output id="oGrow">2.6×</output>
+        <input type="range" id="grow" min="1" max="4" step="0.1" value="2.6"></label>
+      <label class="slider">Fastest speed on a drop <output id="oSpeed">4×</output>
+        <input type="range" id="speed" min="1" max="8" step="0.5" value="4"></label>
+    </section>
+
+    <section>
+      <h2>Look</h2>
+      <label class="check"><input type="checkbox" id="trails" checked> Trails</label>
+      <div class="row" id="swatches" role="group" aria-label="Background">
+        <button type="button" class="swatch" data-bg="#140f22" style="background:#140f22" aria-label="Ink"></button>
+        <button type="button" class="swatch" data-bg="#06222b" style="background:#06222b" aria-label="Deep sea"></button>
+        <button type="button" class="swatch" data-bg="#efe7d2" style="background:#efe7d2" aria-label="Agar"></button>
+        <button type="button" class="swatch" data-bg="#ffffff" style="background:#ffffff" aria-label="White"></button>
+        <input type="color" id="bgPick" value="#140f22" aria-label="Custom background colour">
+      </div>
+      <button type="button" id="dropBtn" class="btn">Fake a bass drop</button>
+      <p class="note">Press H to hide this panel.</p>
+    </section>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

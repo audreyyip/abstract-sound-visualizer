@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Audio mold</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <div id="panel">
+      <label class="btn">Upload audio<input type="file" id="file" accept="audio/*" hidden /></label>
+      <button id="mic" class="btn">Use microphone</button>
+      <audio id="player" controls></audio>
+      <label>Sensitivity <input type="range" id="sens" min="0.4" max="3" step="0.05" value="1.2" /></label>
+      <label>Background
+        <span class="row">
+          <input type="color" id="bg" value="#ffffff" />
+          <button class="swatch" data-c="#ffffff" style="background:#ffffff"></button>
+          <button class="swatch" data-c="#f4ecdc" style="background:#f4ecdc"></button>
+          <button class="swatch" data-c="#0b0b12" style="background:#0b0b12"></button>
+          <button class="swatch" data-c="#10223f" style="background:#10223f"></button>
+        </span>
+      </label>
+      <label>Circle style
+        <select id="style">
+          <option value="solid">Solid</option>
+          <option value="translucent">Translucent</option>
+          <option value="glow">Glow</option>
+        </select>
+      </label>
+      <div id="status">Choose a file or the microphone. Press H to hide this panel.</div>
+      <div id="readout"></div>
+    </div>
+    <script src="sketch.js"></script>
+  </body>
+</html>
